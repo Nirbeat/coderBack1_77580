@@ -6,10 +6,13 @@
 
 // DESTRUCTURACION EN OBJETOS Y ARRAYS
 
-// PROMESAS EN REEMPLAZO DE CALLBACKS (ver callback.js y promesas.js)
-// probar comportamiento asincronico del callback
-
 // SPREAD Y REST PARA ARRAYS
+
+// PROMESAS EN REEMPLAZO DE CALLBACKS (ver asincronismo.js, callback.js, promesas.js)
+// VER EJEMPLO DE "CALLBACK HELL" EN LAS DIAPOSITIVAS PARA ENTENDER EL PROBLEMA
+// QUE SOLUCIONAN LAS PROMESAS
+
+
 // -----------------------------------------------------------------
 // ES7
 
@@ -33,9 +36,10 @@
 
 // trimStart y trimEnd
 
-// flat y flatMap
+// método flat para arrays
 
 // Object.fromEntries
+
 // -----------------------------------------------------------------
 // ES11
 
@@ -46,10 +50,12 @@
 
 // -----------------------------------------------------------------
 // ES12
+
 // PROPIEDADES PRIVADAS DE CLASE
 
 // -----------------------------------------------------------------
 // ES13
+
 // TOP LEVEL AWAIT (YA NO ES OBLIGATORIO ESTAR DENTRO DE UNA FUNCION)
 
 // CAMPOS Y METODOS ESTATICOS
