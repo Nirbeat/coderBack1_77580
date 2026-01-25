@@ -1,0 +1,15 @@
+{
+  "name": "77580",
+  "version": "1.0.0",
+  "description": "proyecto iniciado en la clase 3 de backend en coderhouse",
+  "main": "1-fundamentos.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "start": "node 1-fundamentos.js",
+    "dev": "node 1-fundamentos.js"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "module"
+}
