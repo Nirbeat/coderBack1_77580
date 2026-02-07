@@ -1,0 +1,1 @@
+console.log("hola, vengo desde el servidor porque estoy en la carpeta public")

@@ -1,0 +1,17 @@
+<link rel="stylesheet" href="{{styles.tienda}}">
+<h1>Productos de la tienda</h1>
+
+{{#each products}}
+    {{#if this.status}}
+        <h3>{{this.title}}</h3>
+        <h5>{{this.description}}</h5>
+        <p>${{this.price}}</p>
+        <p>stock: {{this.stock}}</p>
+        {{#each this.thumbnails}}
+            <img src="{{this}}" alt="">
+        {{/each}}
+    {{/if}}
+{{/each}}
+
+<script src="/js/tienda.js"></script>
+
