@@ -1,0 +1,24 @@
+<div class="chat-container">
+    <header>
+        <h1>Sala de Chat</h1>
+        <p>Hola, <span id="username">{{user}}</span></p>
+    </header>
+
+    <div id="chat-box" class="messages-container">
+        <!-- Placeholder messages -->
+        <div class="message other">
+            <strong>Admin:</strong> Bienvenidos al chat.
+        </div>
+        <div class="message other">
+            <strong>Juan:</strong> ¡Hola a todos!
+        </div>
+        <div class="message self">
+            <strong>Tú:</strong> Hola Juan.
+        </div>
+    </div>
+
+    <div class="input-container">
+        <input type="text" id="chat-input" placeholder="Escribe un mensaje...">
+        <button id="send-btn">Enviar</button>
+    </div>
+</div>
