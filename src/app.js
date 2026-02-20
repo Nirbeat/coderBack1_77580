@@ -1,27 +1,33 @@
-import express from "express";
-import {__dirname} from "./utils.js";
-import handlebars from "express-handlebars";
-import productsRouter from "./routers/products.routes.js";
-import cartsRouter from "./routers/carts.routes.js";
-import viewsRouter from "./routers/views.routes.js";
+import express from 'express';
+import { engine } from 'express-handlebars';
+import { __dirname } from './utils.js';
 
 const app = express();
+const PORT = 3000;
 
-app.engine("handlebars", handlebars.engine());
-app.set("view engine", "handlebars");
-app.set("views", __dirname + "/views");
+// Handlebars Configuration
+app.engine('handlebars', engine());
+app.set('view engine', 'handlebars');
+app.set('views', __dirname + '/views');
 
-app.use(express.static(__dirname + "/public"));
-
-app.use("/", viewsRouter);
-
-// MIDDLEWARE PARA LEER JSON
-// LUEGO VEMOS BIEN SU UBICACIÓN
+// Middleware
+app.use(express.static(__dirname + '/public'));
+app.use(express.urlencoded({ extended: true }));
 app.use(express.json());
 
-app.use("/api/products", productsRouter);
-app.use("/api/carts", cartsRouter);
+// Routes
+app.get('/', (req, res) => {
+    res.render('index');
+});
 
-app.listen(3000, ()=> {
-    console.log("server escuchando en 3000");
+app.get('/chat', (req, res) => {
+    const { user } = req.query;
+    if (!user) {
+        return res.redirect('/');
+    }
+    res.render('chat', { user });
+});
+
+app.listen(PORT, () => {
+    console.log(`Server running on http://localhost:${PORT}`);
 });
