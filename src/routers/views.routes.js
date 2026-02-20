@@ -4,27 +4,25 @@ import ProductManager from "../dao/ProductManager.js";
 const router = Router();
 
 router.get("/", async (req, res) => {
-    res.render("index",{
+    res.render("index", {
         nombre: "Maxi",
-        styles:{
+        styles: {
             main: "/css/main.css"
         }
     })
 });
 
-router.get("/tienda", async(req,res) => {
+router.get("/tienda", async (req, res) => {
 
     const products = await new ProductManager("products.json").getProducts();
     res.render("products", {
         products,
-        styles:{
+        styles: {
             main: "/css/main.css",
             tienda: "/css/tienda.css"
         }
     })
 });
 
-router.get("/create-product", async(req, res)=>{
-    res.render("product-form")
-});
+// CREAMOS LA RUTA PARA EL FORMULARIO
 export default router;
