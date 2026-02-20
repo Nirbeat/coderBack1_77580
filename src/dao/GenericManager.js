@@ -1,15 +1,16 @@
 import fs from "fs";
-
-// ESTO ES UN MÁXIMO DE ABSTRACCIÓN
-// USO UNA CLASE GENÉRICA CON LOS MPETODOS SÍNCRONOS DE FS PARA ASEGURAR
-// LA EXISTENCIA DE LOS ARCHIVOS DONDE SE VA A GUARDAR LA DATA
+import { __dirname } from "../utils.js";
 export class GenericManager {
 
     constructor(path) {
-        this.filePath = path;
+        // ESTO DA ERROR SI NO EXISTE EL FICHERO, REVISAR
+        this.filePath = `${__dirname}/dao/data/${path}`;
 
         if(!fs.existsSync(this.filePath)){
-            fs.writeFileSync(path, JSON.stringify([]), {encoding: "utf-8"});
+            fs.mkdir(__dirname + "/dao/data",()=>{
+                fs.writeFileSync(`${__dirname}/dao/data/${path}`, JSON.stringify([]), {encoding: "utf-8"});
+                this.filePath = `${__dirname}/dao/data/${path}`
+            })
         }
     }
 }

@@ -1,13 +1,10 @@
-import { Router } from "express";
+import { Router, urlencoded } from "express";
 import ProductManager from "../dao/ProductManager.js";
 import { uploader } from "../utils.js";
 
 const router = Router();
 
 router.get("/", async (req, res) => {
-    // A CADA MANAGER LE VA A TOCAR ESPECIFICAR LA RUTA DEL ARCHIVO
-    // EN EL CONSTRUCTOR
-    // SE PUEDE MEJORAR CREANDO UNA INSTANCIA GENERAL, PERO ME GUSTA ASÍ
     const products = await new ProductManager("products.json").getProducts();
     res.status(200).json(products);
 });
@@ -18,9 +15,19 @@ router.get("/:pid", async (req, res) => {
     res.status(200).json(product);
 });
 
-// ESTO LO COMPLETAMOS LA CLASE QUE VIENE CON EL FORMULARIO
-router.post("/", uploader.single("file"), async (req, res) => {
+// ESTE ENDPOINT NOS PROCESA EL FORMULARIO
+// CAMBIAMOS EL NAME DEL CAMPO POR EL DEL FORMULARIO
+router.post("/",
+    urlencoded({extended:true}),
+    uploader.single("thumbnails"), 
+    async (req, res) => {
     const product = req.body;
+    // HAY QUE SOBREESCRIBIR EL THUMBNAIL PARA QUE SE GUARDE
+    // HAY QUE CONSIDERAR, TAMBIÉN, QUE AL USAR FORMULARIO Y
+    // REQUERIR LA IMAGEN, SI PROBAMOS CON JSON VA A DAR ERROR
+    // AQUÍ ENTRAMOS EN PROBLEMAS REALES DE LA APLICACIÓN, QUE NO
+    // ABORDAREMOS POR SER ESTOS EJERCICIOS DE PRUEBA
+    product.thumbnails =`/images/${req.file.filename}`;
     const newProduct = await new ProductManager("products.json").createProduct(product);
     res.status(200).json({message : "producto agregado", newProduct});
 });

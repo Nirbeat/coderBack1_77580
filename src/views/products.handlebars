@@ -7,11 +7,11 @@
         <h5>{{this.description}}</h5>
         <p>${{this.price}}</p>
         <p>stock: {{this.stock}}</p>
-        {{#each this.thumbnails}}
-            <img src="{{this}}" alt="">
-        {{/each}}
-    {{/if}}
+        <img src="{{thumbnails}}" alt="{{title}}" width="200" height="200"> {{/if}}
+        {{!-- ESTO QUEDA COMENTADO PORQUE PARA DEMOSTRACION SE USA SOLO
+        UNA UNICA IMAGEN --}}
+        {{!-- {{#each this.thumbnails}}
+        {{/each}} --}}
 {{/each}}
 
 <script src="/js/tienda.js"></script>
-

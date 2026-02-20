@@ -10,7 +10,7 @@ router.get("/", async (req, res) => {
             main: "/css/main.css"
         }
     })
-})
+});
 
 router.get("/tienda", async(req,res) => {
 
@@ -22,5 +22,9 @@ router.get("/tienda", async(req,res) => {
             tienda: "/css/tienda.css"
         }
     })
-})
+});
+
+router.get("/create-product", async(req, res)=>{
+    res.render("product-form")
+});
 export default router;

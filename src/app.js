@@ -7,14 +7,12 @@ import viewsRouter from "./routers/views.routes.js";
 
 const app = express();
 
-// SETS Y ENGINE PARA VISTAS
 app.engine("handlebars", handlebars.engine());
 app.set("view engine", "handlebars");
 app.set("views", __dirname + "/views");
 
 app.use(express.static(__dirname + "/public"));
 
-// ROUTER PARA LAS VISTAS
 app.use("/", viewsRouter);
 
 // MIDDLEWARE PARA LEER JSON
@@ -24,7 +22,6 @@ app.use(express.json());
 app.use("/api/products", productsRouter);
 app.use("/api/carts", cartsRouter);
 
-// INICIALIZACION DE SERVER
 app.listen(3000, ()=> {
     console.log("server escuchando en 3000");
 });
