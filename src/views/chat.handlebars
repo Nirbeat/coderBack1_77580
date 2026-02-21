@@ -5,16 +5,7 @@
     </header>
 
     <div id="chat-box" class="messages-container">
-        <!-- Mensajes placeholder-->
-        <div class="message other">
-            <strong>Admin:</strong> Bienvenidos al chat.
-        </div>
-        <div class="message other">
-            <strong>Juan:</strong> ¡Hola a todos!
-        </div>
-        <div class="message self">
-            <strong>Tú:</strong> Hola Juan.
-        </div>
+
     </div>
 
     <form class="input-container">
@@ -26,3 +17,5 @@
 <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
 {{!-- ACA IMPORTAREMOS EN ORDEN LOS SCRIPTS, PRIMERO LA CDN DE SOCKET.IO
 Y LUEGO NUESTRO SCRIPT --}}
+<script src="/socket.io/socket.io.js"></script>
+<script src="/js/chat.js"></script>

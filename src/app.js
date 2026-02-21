@@ -21,11 +21,12 @@ app.use('/', viewsRouter);
 // NECESITAMOS LA REFERENCIA AL SERVIDOR HTTP PARA QUE PUEDA INICIAR
 // EL PROTOCOLO DE WEBSOCKETS
 
-app.listen(PORT, () => {
+const httpServer = app.listen(PORT, () => {
   console.log(`Server running on http://localhost:${PORT}`);
 });
 
 // CON LA REFERENCIA, INICIAMOS EL PROTOCOLO DE WEBSOCKETS
+export const socketServer = new Server(httpServer);
 
 // HACEMOS LA ESCUCHA DEL EVENTO CONNECTION
 // ¡¡¡¡OJO, NO ES UN EVENTO OBLIGATORIO!!!!!
@@ -34,6 +35,14 @@ app.listen(PORT, () => {
 // CLIENTE
 // PARA UN MEJOR CONTROL DEL LADO DEL CLIENTE, SE PUEDE ENVIAR EL
 // ID DEL SOCKET
+
+socketServer.on("connection", (client)=>{
+  socketServer.emit("new-user-connected", client.id)
+  // console.log("se ha conectado un cliente", client.id);
+  client.on("new-message", ({message, user})=>{
+    client.broadcast.emit("send-message", {message, user})
+  })
+})
 
 
 

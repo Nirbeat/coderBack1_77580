@@ -5,3 +5,11 @@
         <button type="submit">Entrar</button>
     </form>
 </div>
+
+<script>
+    document.querySelector("form").addEventListener("submit", (e)=>{
+        e.preventDefault();
+        const {user} = e.target;
+        localStorage.setItem("user", user.value);
+    })
+</script>
