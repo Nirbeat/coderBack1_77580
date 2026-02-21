@@ -5,7 +5,7 @@
     </header>
 
     <div id="chat-box" class="messages-container">
-        <!-- Placeholder messages -->
+        <!-- Mensajes placeholder-->
         <div class="message other">
             <strong>Admin:</strong> Bienvenidos al chat.
         </div>
@@ -17,8 +17,12 @@
         </div>
     </div>
 
-    <div class="input-container">
-        <input type="text" id="chat-input" placeholder="Escribe un mensaje...">
+    <form class="input-container">
+        <input type="text" name="message" placeholder="Escribe un mensaje..." autocomplete="off">
         <button id="send-btn">Enviar</button>
-    </div>
+    </form>
 </div>
+{{!-- USAMOS SWEETALERT PARA TENER UNA NOTIFICACION DE NUEVO USER --}}
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+{{!-- ACA IMPORTAREMOS EN ORDEN LOS SCRIPTS, PRIMERO LA CDN DE SOCKET.IO
+Y LUEGO NUESTRO SCRIPT --}}
