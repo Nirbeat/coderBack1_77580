@@ -25,4 +25,7 @@ router.get("/tienda", async (req, res) => {
 });
 
 // CREAMOS LA RUTA PARA EL FORMULARIO
+router.get("/create-product", async(req, res) => {
+    res.render("product-form");
+})
 export default router;

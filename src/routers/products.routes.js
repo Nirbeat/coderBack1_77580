@@ -18,11 +18,21 @@ router.get("/:pid", async (req, res) => {
 // ESTE ENDPOINT NOS PROCESA EL FORMULARIO
 // PERO NECESITAMOS URLENCODED PARA QUE LO PUEDA LEER
 router.post("/",
+    urlencoded({extended:true}),
     // CAMBIAMOS EL NAME DEL CAMPO POR EL DEL FORMULARIO
-    uploader.single("file"),
+    uploader.single("thumbnails"),
     async (req, res) => {
         const product = req.body;
+        
+        if(product.status == "on"){
+            product.status = true
+        }else{
+            product.status = false
+        }
+        // PODEMOS ACCEDER AL ARCIHVO SUBIDO EN REQ.FILE
+        // console.log(req.file)
         // HAY QUE SOBREESCRIBIR EL THUMBNAIL PARA QUE SE GUARDE
+        product.thumbnails = "/images/" + req.file.filename;
         // HAY QUE CONSIDERAR, TAMBIÉN, QUE AL USAR FORMULARIO Y
         // REQUERIR LA IMAGEN, SI PROBAMOS CON JSON VA A DAR ERROR
         // AQUÍ ENTRAMOS EN PROBLEMAS REALES DE LA APLICACIÓN, QUE NO
