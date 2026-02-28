@@ -4,6 +4,7 @@ import handlebars from "express-handlebars";
 import productsRouter from "./routers/products.routes.js";
 import cartsRouter from "./routers/carts.routes.js";
 import viewsRouter from "./routers/views.routes.js";
+import { Server } from "socket.io";
 
 const app = express();
 
@@ -22,6 +23,12 @@ app.use(express.json());
 app.use("/api/products", productsRouter);
 app.use("/api/carts", cartsRouter);
 
-app.listen(3000, ()=> {
+const httpServer =  app.listen(3000, ()=> {
     console.log("server escuchando en 3000");
 });
+
+export const socketServer = new Server(httpServer);
+
+socketServer.on("new-product", product=>{
+    console.log(product)
+})
