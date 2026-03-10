@@ -1,22 +1,19 @@
-1-INTRODUCCION A BASES DE DATOS
-	-RELACIONALES
-	-NO RELACIONALES
-2-INSTALACION DE MONGODB
-	-USO DE COMPASS
-	-ACLARACION SOBRE LA TERMINAL
-3-CREACION Y USO DE BASE DE DATOS EN MONGO
-	-INSTRUCCIONES use Y show
-	-METODOS PRINCIPALES DE db (createCollection, dropDatabase, sql)
-4-CREACION Y CRUD DE LA COLECCIÓN
-	-insertOne / insertMany
-	-deleteOne / deleteMany
-	-updateOne / updateMany
-	-BUSQUEDA Y OPERACION COMBINADA
-5-BUSQUEDAS AVANZADAS
-	-limit(number)
-	-skip(offset)
-	-sort({key: <1 o -1>})
-	-and / or => ([{},{}])
-	-gt / gte => ({key:value})
-	-lt / lte => ({key:value})
-	
+1- MONGO ATLAS
+	-CREAR CUENTA
+	-CREAR PROYECTO
+	-CREAR CLUSTER
+	-CONFIGURAR ACCESO POR IP
+2- MONGOOSE
+	-CONEXION A LA DB
+	-ESQUEMAS
+	-MODELOS
+	-CRUD
+3- MONGO AVANZADO
+	-POPULATE
+	-PAGINATION
+	-INDEXES
+	-PRE
+	-AGGREGATION
+
+8ZPc0kj1JTxQROZO
+mongodb+srv://maximilianomartindev_db_user:8ZPc0kj1JTxQROZO@backend1.dfm2pp8.mongodb.net/

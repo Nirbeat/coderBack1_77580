@@ -1,1 +1,5 @@
-console.log("hola, vengo desde el servidor porque estoy en la carpeta public")
+const socket = io();
+
+socket.on("new-product", product => {
+    console.log(product)
+})
