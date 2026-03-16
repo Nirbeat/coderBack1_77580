@@ -1,23 +1,28 @@
 import { Router } from "express";
-// import CartManager from "../dao/CartManager.js";
 import { cartModel } from "../model/cartModel.js";
 
 const router = Router();
 
 router.get("/:cid", async (req, res) => {
     const { cid } = req.params;
-    const cart = await cartModel.findById(cid).populate("products.product")
-    // const cart = await new CartManager("carts.json").getCartById(cid);
+    const cart = await cartModel.findOne({ _id: cid })
+    // .populate("products.product");
     res.status(200).json(cart);
 });
 router.post("/", async (req, res) => {
-    // const newCart = await new CartManager("carts.json").createCart();
     const newCart = await cartModel.create({});
     res.status(200).json({ message: "carrito creado", newCart });
 });
 router.post("/:cid/product/:pid", async (req, res) => {
+    // ESTO PUEDE HACERSE CON UNA UNICA CONSULTA PERO ES 
+    // BASTANTE COMPLICADO PARA UN NIVEL INICIAL
     const { cid, pid } = req.params;
-    // const updatedCart = await new CartManager("carts.json").addProductToCart(cid, pid);
+
+    // let cart = await cartModel.findOneAndUpdate(
+    //     { _id: cid, "products.product": pid },
+    //     { $inc: { "products.$.quantity": 1 } }, // Incrementa en 1 la cantidad del producto encontrado
+    //     { new: true }
+    // );
     const cart = await cartModel.findById(cid);
     let products = cart.products;
 

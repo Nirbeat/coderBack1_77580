@@ -1,19 +1,57 @@
 import { Router, urlencoded } from "express";
-// import ProductManager from "../dao/ProductManager.js";
 import { productModel } from "../model/productModel.js";
 import { uploader } from "../utils.js";
 
 const router = Router();
 
 router.get("/", async (req, res) => {
-    // const products = await new ProductManager("products.json").getProducts();
-    const products = await productModel.find({});
+    // AGREGAMOS FILTRO DE CATEGORIA PARA VER INDEXADO
+    const products = await productModel.find({ category: "Indumentaria" })
+        .explain("executionStats");
     res.status(200).json(products);
 });
 
+// AGREGO UNA RUTA NUEVA PARA MOSTRAR ALGUN EJEMPLO DE AGGREGATION
+// PARA GENERAR UN REPORTE DE REPOSICION DE STOCK
+
+router.get("/stock", async (req, res) => {
+    const stock = await productModel.aggregate(
+        [
+            {
+                $match: {
+                    stock: { $lt: 10 }
+                }
+            },
+            {
+                $project: {
+                    title: "$title",
+                    stock: "$stock",
+                    category: "$category"
+                }
+            },
+            {
+                $group: {
+                    _id: "$category",
+                    products: {
+                        $push: {
+                            title: "$title",
+                            stock: "$stock"
+                        }
+                    }
+                }
+            },
+            {
+                $merge: {
+                    into: "stock_reports",
+                }
+            }
+        ])
+    res.status(200).json(stock);
+})
+
+
 router.get("/:pid", async (req, res) => {
     const { pid } = req.params;
-    // const product = await new ProductManager("products.json").getProductById(pid);
     const product = await productModel.findById(pid)
     res.status(200).json(product);
 });
@@ -29,13 +67,7 @@ router.post("/",
         } else {
             product.status = false
         }
-        // PARA EVITAR ERRORES AL ENVIAR JSON, SOLO EXTRAEMOS EL
-        // NOMBRE DEL ARCHIVO SI LA DATA VIENE EN FORMATO DISTINTO
-
-        if (req.headers["content-type"] != "application/json") product.thumbnails = "/images/" + req.file.filename;
-
-        // const newProduct = await new ProductManager("products.json").createProduct(product);
-        const newProduct = await productModel.create(product);
+        const newProduct = await productModel.create({ ...product, thumbnails: req.file?.filename || "" });
         // IMPORTACION DINAMICA, PUESTO QUE SOLO VAMOS A USAR EN ESTE
         // ENDPOINT EL SOCKET, NO TIENE SENTIDO QUE SE IMPORTE
         // EN TODO EL ROUTER
@@ -46,13 +78,11 @@ router.post("/",
 router.put("/:pid", async (req, res) => {
     const update = req.body;
     const { pid } = req.params;
-    // const updatedProduct = await new ProductManager("products.json").updateProductById(pid, update);
     const updatedProduct = await productModel.findByIdAndUpdate(pid, update);
     res.status(200).json({ message: "producto actualizado", updatedProduct });
 });
 router.delete("/:pid", async (req, res) => {
     const { pid } = req.params;
-    // const deletedProduct = await new ProductManager("products.json").deleteProductById(pid);
     const deletedProduct = await productModel.findByIdAndDelete(pid);
     res.status(200).json({ message: "producto borrado", deletedProduct });
 });

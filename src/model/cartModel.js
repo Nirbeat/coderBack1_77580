@@ -13,4 +13,9 @@ const cartSchema = new Schema({
     }
 });
 
+// CONFIGIRAR UN POPULATION EN UN PRE HOOK
+cartSchema.pre("findOne", function () {
+    this.populate("products.product");
+});
+
 export const cartModel = model("cart", cartSchema);

@@ -1,7 +1,7 @@
 <link rel="stylesheet" href="{{styles.tienda}}">
 <h1>Productos de la tienda</h1>
 
-{{#each products}}
+{{#each pagination.docs}}
 {{#if this.status}}
 <h3>{{this.title}}</h3>
 <h5>{{this.description}}</h5>
@@ -13,5 +13,10 @@ UNA UNICA IMAGEN --}}
 {{!-- {{#each this.thumbnails}}
 {{/each}} --}}
 {{/each}}
+<br>
+{{#if pagination.prevPage}}
+<a href="/tienda?page={{pagination.prevPage}}">{{pagination.prevPage}}</a>
+{{/if}}
+<a href="/tienda?page={{pagination.nextPage}}">{{pagination.nextPage}}</a>
 <script src="/socket.io/socket.io.js"></script>
 <script src="/js/tienda.js"></script>

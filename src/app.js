@@ -33,6 +33,6 @@ const httpServer = app.listen(3000, () => {
 // EXPORTAMOS EL SOCKET PARA USARLO EN EL ENDPOINT DE PRODUCTS
 export const socketServer = new Server(httpServer);
 
-socketServer.on("new-product", product => {
-    console.log(product)
-})
+// socketServer.on("new-product", product => {
+//     console.log(product)
+// })
